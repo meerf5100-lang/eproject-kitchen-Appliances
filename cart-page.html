@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Tasha Cookwares</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alkalami&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Merriweather:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+    
+    <style>
+
+        body {
+            
+            background:#1e1e1e ;
+            padding-top: 140px;
+            font-family: 'Merriweather',sans-serif;
+        }
+
+
+        
+    
+/* ========== NAVBAR ========== */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #06392F;
+  z-index: 9999;
+}
+
+.navbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-left: 1px;
+}
+
+.logo-Tasha {
+  font-family: 'Alkalami', serif;
+  font-size: 28px;
+  color: #fff7e6;
+}
+
+.logo-Cookwares {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #fff7e6;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.nav-center a {
+  color: #fff7e6;
+  text-decoration: none;
+  font-size: 17px;
+  position: relative;
+ 
+}
+
+.nav-center a:hover {
+  color: #fff7e6;
+}
+
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: beige;
+  transition: 0.3s;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  background: #fff7e6;
+  border-radius: 15px;
+  padding: 10px 0;
+  border: none;
+}
+
+.dropdown-menu a {
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 20px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #e5d4af;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icons i {
+  color: #fff7e6;
+  font-size: 20px;
+  margin-left: 25px;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-icons a {
+  color: #fff7e6;
+}
+
+.cart-badge,
+.wishlist-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #dc2626;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  padding: 10px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #fff7e6;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+}
+
+      
+
+
+        /* Cart Page Styles */
+        :root {
+            --primary-color: #1d1f1f;
+            --secondary-color: #1E2927;
+            --dark-color: #111827;
+        }
+
+        
+
+        .cart-header {
+            background:#1E2927 ;
+            font-family: 'merriweather',sans-serif;
+          
+            padding: 15px 0;
+            margin-bottom: 2rem;
+        }
+
+        .cart-header i{
+            color: #e5d4af;
+        }
+
+        .cart-header h1 {
+            color: #fff7e6;
+            font-family: 'merriwether',sans-serif;
+        }
+
+        .cart-header span{
+            color: #d4b26a;
+            font-family: 'great vibes', cursive;
+        }
+
+
+         /* <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p class="text-muted">Add some items to get started!</p>
+                        <a href="cookwares.html" class="btn btn-primary mt-3">
+                            <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                        </a>
+                    </div> */
+
+        .empty-cart i{
+           color: #fff7e6;
+        }
+
+        .empty-cart h3{
+            color: #fff7e6;
+        }
+
+       
+
+        
+
+        .cart-item {
+            background:#1E2927;
+            color: #fff7e6;
+            border-radius: 0.14rem;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .cart-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid  #9f7418 ;
+            color: #d4b26a;
+            background:  rgb(26, 25, 25);
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantity-btn:hover {
+            background: #d4b26a ;
+            color:rgb(26, 25, 25);;
+            border-color: #9f7418;
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            color: black;
+            border: 1px solid #ddd;
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+        }
+
+        .delete-btn {
+            color: #d4b26a;
+            border: 1px solid #9f7418;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            background: rgb(26, 25, 25);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #d4b26a;
+            color: rgb(26, 25, 25);
+        }
+
+        .summary-card {
+            background: #fff7e6;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 160px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background: #06392F;
+            border: none;
+            padding: 0.75rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #06392F;
+            transform: translateY(-2px);
+        }
+
+        .checkout-section {
+            background: #1E2927;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .checkout-section input{
+            background: white;
+            border: #1d1f1f;
+        }
+
+        .checkout-section input ::placeholder{
+            color: #1d1f1f;
+        }
+
+        .checkout-section h2 i {
+            color: #e5d4af;
+        }
+        
+        .checkout-section h2 {
+            color: #e5d4af;
+            font-family: 'merriweather', sans-serif;
+        }
+
+       
+
+        .checkout-section form h5 {
+            color: #f3ebdb;
+            font-family:'merriweather'sans-serif ;
+
+        }
+
+        .checkout-section form i {
+             color: #f3ebdb;
+        }
+
+        .checkout-section form p {
+            color: #f3ebdb;
+        }
+
+        .form-floating > label {
+            color: #1d1f1f;
+        }
+
+        .form-floating > .form-control:focus ~ label,
+        .form-floating > .form-control:not(:placeholder-shown) ~ label {
+            color: var(--primary-color);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem #06392F;
+        }
+
+        .error-message {
+            color: #0f0e0e;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-control.is-invalid {
+            border-color: #2641dc;
+        }
+
+        .form-control.is-valid {
+            border-color: #10b981;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .empty-cart i {
+            font-size: 6rem;
+            color: #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 160px;
+            right: 20px;
+            background: #16332b;
+            color: #fff7e6;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .payment-method {
+            flex: 1;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-color);
+        }
+
+        .payment-method.active {
+            border-color: var(--primary-color);
+            background:#b6cf8a;
+        }
+
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+
+
+        
+    /* ========== CURVED FOOTER ========== */
+.custom-footer {
+  background-color: #06392F;
+  color: #9ca3af;
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  margin-top: 80px;
+  position: relative;
+}
+
+.custom-footer h5 {
+  color: #ffffff;
+}
+
+.custom-footer a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-footer a:hover {
+  color: #ffffff;
+}
+
+.custom-footer .border-top {
+  border-color: rgba(255,255,255,0.15) !important;
+}
+
+    </style>
+</head>
+<body>
+   
+
+
+    <!-- NAVBAR -->
+<nav class="navbar-custom">
+  <div class="navbar-main">
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <a href="index.html" class="logo-wrapper">
+      <span class="logo-Tasha">TASHA</span>
+      <span class="logo-Cookwares">Cookwares</span>
+    </a>
+
+    <div class="nav-center" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about-page.html">About</a>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="cookwares.html" class="nav-link">Cookwares</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="cooking-pots.html" class="dropdown-item">Cooking Pots</a></li>
+            <li><a href="cooking-pans.html" class="dropdown-item">Cooking Pans</a></li>
+             <li><a href="cookware-sets.html" class="dropdown-item">Cookware Sets</a></li>
+             <li><a href="Sauce-pans.html" class="dropdown-item">Sauce Pans</a></li>
+            <li><a href="grill-pans.html" class="dropdown-item">Grill Pans</a></li>
+            <li><a href="tawas.html" class="dropdown-item">Tawas</a></li>
+            <li><a href="egg-poachers.html" class="dropdown-item">Egg Poachers</a></li>
+            <li><a href="steamers.html" class="dropdown-item">Steamers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="appliances.html" class="nav-link">Appliances</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="blenders-page.html" class="dropdown-item">Blenders</a></li>
+            <li><a href="juicers-page.html" class="dropdown-item">Juicers</a></li>
+            <li><a href="choppers-page.html" class="dropdown-item">Choppers</a></li>
+            <li><a href="bread-makers-page.html" class="dropdown-item">Bread Makers</a></li>
+            <li><a href="coffee-makers-page.html" class="dropdown-item">Coffee Makers</a></li>
+            <li><a href="electric-kettles-page.html" class="dropdown-item">Electric Kettles</a></li>
+            <li><a href="toasters-page.html" class="dropdown-item">Toasters</a></li>
+            <li><a href="air-fryers-page.html" class="dropdown-item">Air Fryers</a></li>
+            <li><a href="ice-cream-makers-page.html" class="dropdown-item">Ice-cream Makers</a></li>
+            <li><a href="microwaves-page.html" class="dropdown-item">Microwaves</a></li>
+            <li><a href="ovens-page.html" class="dropdown-item">Ovens</a></li>
+            <li><a href="roti-makers-page.html" class="dropdown-item">Roti Makers</a></li>
+            <li><a href="sandwich-makers-page.html" class="dropdown-item">Sandwich Makers</a></li>
+            <li><a href="waffle-makers-page.html" class="dropdown-item">Waffle Makers</a></li>
+            <li><a href="electric-beaters-page.html" class="dropdown-item">Electric Beaters</a></li>
+             </ul>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="#" class="nav-link">Storage & Organization</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="glass-containers-page.html" class="dropdown-item">Glass Containers</a></li>
+            <li><a href="stainless-steel-containers-page.html" class="dropdown-item">Stainless Steel Containers</a></li>
+            <li><a href="plastic-containers-page.html" class="dropdown-item">Plastic Containers</a></li>
+            <li><a href="spice-jars-page.html" class="dropdown-item">Spice Jars</a></li>
+            <li><a href="vacuum-bottles-page.html" class="dropdown-item">Vacuum Bottles</a></li>
+          </ul>
+        </div>
+      </div>
+
+     
+
+      
+      
+
+
+
+      <a href="contact-page.html">Contact Us</a>
+    </div>
+
+    <div class="nav-icons">
+      <a href="user-icon.html">
+        <i class="fas fa-user"></i>
+      </a>
+      <a href="cart-page.html">
+        <i class="fas fa-shopping-cart">
+          <span class="cart-badge" id="cart-count">0</span>
+        </i>
+      </a>
+      <a href="wishlist-page.html">
+        <i class="fa-solid fa-heart">
+          <span class="wishlist-badge" id="wishlist-count">0</span>
+        </i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Menu Overlay for Mobile -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+
+
+
+    <!-- Cart Header -->
+    <div class="cart-header">
+        <div class="container">
+            <h1 class="display-4  mb-0">
+                <i class="fas fa-shopping-cart me-3"></i>Shopping <span>Cart</span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- Cart Content -->
+    <div class="container pb-5">
+        <div class="row g-4">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                <div id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+            </div>
+
+            
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="summary-card">
+                    <h4 class="fw-bold mb-4">Order Summary</h4>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="shipping">$10.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%)</span>
+                        <span id="tax">$0.00</span>
+                    </div>
+                    <div class="summary-row border-0 pt-3">
+                        <span class="fw-bold">Total</span>
+                        <span class="summary-total" id="total">$0.00</span>
+                    </div>
+                    <button class="btn btn-primary w-100 mt-4" onclick="scrollToCheckout()">
+                        <i class="fas fa-credit-card me-2"></i>Proceed to Checkout
+                    </button>
+                    <a href="index.html" class="btn btn-outline-secondary w-100 mt-2">
+                        <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <div class="checkout-section" id="checkoutSection" style="display: none;">
+            <h2 class="fw-bold mb-4">
+                <i class="fas fa-credit-card me-3"></i>Checkout information
+            </h2>
+            
+            <form id="checkoutForm" onsubmit="return handleCheckout(event)">
+                <div class="row g-4">
+                    <!-- Billing Information -->
+                    <div class="col-12">
+                        <h5 class="fw-bold mb-3">Billing Information</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="firstName" placeholder="First Name*" required>
+                            <label for="firstName">First Name</label>
+                        </div>
+                        <div class="error-message" id="firstNameError">Please enter your first name</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="lastName" placeholder="Last Name*" required>
+                            <label for="lastName">Last Name</label>
+                        </div>
+                        <div class="error-message" id="lastNameError">Please enter your last name</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="email" class="form-control" id="email" placeholder="Email Address*" required>
+                            <label for="email">Email Address</label>
+                        </div>
+                        <div class="error-message" id="emailError">Please enter a valid email</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="tel" class="form-control" id="phone" placeholder="Phone Number*" required>
+                            <label for="phone">Phone Number</label>
+                        </div>
+                        <div class="error-message" id="phoneError">Please enter your phone number</div>
+                    </div>
+
+                    <!-- Shipping Address -->
+                    <div class="col-12 mt-4">
+                        <h5 class="fw-bold mb-3">Shipping Address</h5>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="address" placeholder="Street Address*" required>
+                            <label for="address">Street Address</label>
+                        </div>
+                        <div class="error-message" id="addressError">Please enter your address</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="city" placeholder="City*" required>
+                            <label for="city">City</label>
+                        </div>
+                        <div class="error-message" id="cityError">Please enter your city</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="state" placeholder="State*" required>
+                            <label for="state">State</label>
+                        </div>
+                        <div class="error-message" id="stateError">Please enter your state</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="zipCode" placeholder="ZIP Code*" required>
+                            <label for="zipCode">ZIP Code</label>
+                        </div>
+                        <div class="error-message" id="zipCodeError">Please enter your ZIP code</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input type="text" class="form-control" id="country" placeholder="Country*" value="Pakistan" required>
+                            <label for="country">Country</label>
+                        </div>
+                        <div class="error-message" id="countryError">Please enter your country</div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="col-12 mt-4">
+                        <h5 class="fw-bold mb-3">Payment Method</h5>
+                        <div class="payment-methods">
+
+                            <div class="payment-method active" onclick="selectPayment('card')">
+                                <i class="fas fa-credit-card"></i>
+                                <p class="mb-0 fw-bold">Credit Card</p>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('paypal')">
+                                <i class="fab fa-paypal"></i>
+                                <p class="mb-0 fw-bold">PayPal</p>
+                            </div>
+
+                            <div class="payment-method" onclick="selectPayment('cash')">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <p class="mb-0 fw-bold">Cash on Delivery</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Details -->
+                    <div id="cardDetails" class="col-12">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="cardNumber" placeholder="Card Number*" maxlength="19">
+                                    <label for="cardNumber">Card Number*</label>
+                                </div>
+                                <div class="error-message" id="cardNumberError">Please enter valid card number</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="expiry" placeholder="MM/YY*" maxlength="5">
+                                    <label for="expiry">Expiry Date (MM/YY)*</label>
+                                </div>
+                                <div class="error-message" id="expiryError">Please enter expiry date</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="cvv" placeholder="CVV*" maxlength="3">
+                                    <label for="cvv">CVV*</label>
+                                </div>
+                                <div class="error-message" id="cvvError">Please enter CVV</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fas fa-check-circle me-2"></i>Place Order
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    
+
+
+   <!-- FOOTER -->
+  <footer class=" custom-footer py-3">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Tasha Cookwares</h5>
+          <p>Your one-stop destination for premium kitchen essentials and cookware.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="fab fa-facebook" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-twitter" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-instagram" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="about-page.html">About Us</a></li>
+            <li class="mb-2"><a href="contact-page.html">Contact Us</a></li>
+            <li class="mb-2"><a href="our-team.html">Our Team</a></li>
+           
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Categories</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="cookwares.html">Cookwares</a></li>
+            <li class="mb-2"><a href="appliances.html">Appliances</a></li>
+            <li class="mb-2"><a href="storage-and-organization.html">Storage & Organization</a></li>
+             </ul>
+        </div>
+        
+        <div class="col-md-3">
+          <a href="contact-page.html"><h5 class="fw-bold mb-3">Contact Us</h5></a>
+          <ul class="list-unstyled">
+           <a href="mail.google.com"><li class="mb-2"><i class="fas fa-envelope me-2"></i>info@tashacookwares.com</li></a>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Main St, City, State</li>
+            <li class="mb-2"><a href="#"></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top mt-5 pt-4 text-center">
+        <p class="mb-0">&copy; 2026 Tasha Cookwares. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let selectedPayment = "card";
+
+         // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const body = document.body;
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking on a link (mobile)
+        const navLinks = document.querySelectorAll('.nav-center a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 992) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Close menu on window resize if open
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                body.classList.remove('menu-open');
+            }
+        });
+
+        // Update badge counts from localStorage (if available)
+        function updateBadges() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const wishlistCount = wishlist.length;
+
+            const cartBadge = document.getElementById('cart-count');
+            const wishlistBadge = document.getElementById('wishlist-count');
+
+            if (cartBadge) {
+                cartBadge.textContent = cartCount > 0 ? cartCount : '';
+                cartBadge.style.display = cartCount > 0 ? 'inline-block' : 'none';
+            }
+
+            if (wishlistBadge) {
+                wishlistBadge.textContent = wishlistCount > 0 ? wishlistCount : '';
+                wishlistBadge.style.display = wishlistCount > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        // Update badges on page load
+        document.addEventListener('DOMContentLoaded', updateBadges);
+
+      
+
+        // Load cart on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCart();
+            updateBadges();
+        });
+
+        function loadCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p class="text-muted">Add some items to get started!</p>
+                        <a href="cookwares.html" class="btn btn-primary mt-3">
+                            <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                        </a>
+                    </div>
+                `;
+                document.getElementById('checkoutSection').style.display = 'none';
+                return;
+            }
+
+      
+            cartItemsContainer.innerHTML = cart.map((item, index) => `
+<div class="cart-item">
+ <div class="row align-items-center">
+
+ <div class="col-md-2 text-center mb-3 mb-md-0">
+ <img src="${item.img}" alt="${item.title}">
+ </div>
+
+ <div class="col-md-4 mb-3 mb-md-0">
+ <h5 class="fw-bold mb-1">${item.title}</h5>
+ <p class="text-muted mb-0">${item.category}</p>
+ </div>
+
+ <div class="col-md-3 mb-3 mb-md-0">
+ <div class="quantity-control">
+ <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">
+ <i class="fas fa-minus"></i>
+ </button>
+
+ <input type="number" class="quantity-input" value="${item.quantity}" readonly>
+
+ <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">
+ <i class="fas fa-plus"></i>
+ </button>
+ </div>
+ </div>
+
+ <div class="col-md-2 text-center mb-3 mb-md-0">
+ <p class="fw-bold mb-0" style="color: var(--primary-color); font-size: 1.25rem;">
+ $${(item.price * item.quantity).toFixed(2)}
+
+ </p>
+ </div>
+
+ <div class="col-md-1 text-center">
+ <button class="delete-btn" onclick="removeFromCart(${index})">
+ <i class="fas fa-trash"></i>
+ </button>
+ </div>
+
+ </div>
+</div>
+`).join('');
+
+
+
+
+            updateSummary();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity < 1) {
+                cart[index].quantity = 1;
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+            updateBadges();
+
+
+        }
+
+        function removeFromCart(index) {
+            if (confirm('Remove this item from cart?')) {
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+                updateBadges();
+                showToast('Item removed from cart', 'danger');
+            }
+        }
+
+        function updateSummary() {
+
+             function parsePrice(price) {
+ return parseFloat(price.toString().replace(/[^0-9.]/g, '')) || 0;
+}
+    const subtotal = cart.reduce((sum, item) => {
+        const itemPrice = parsePrice(item.price);
+        return sum + (itemPrice * item.quantity);
+    }, 0);
+    const shipping = subtotal > 0 ? 10 : 0;
+    const tax = subtotal * 0.1;
+    const total = subtotal + shipping + tax;
+
+    document.getElementById('subtotal').textContent = `Rs ${subtotal.toLocaleString()}`;
+    document.getElementById('shipping').textContent = shipping > 0 ? `Rs ${shipping.toFixed(2)}` : 'Free';
+    document.getElementById('tax').textContent = `Rs ${tax.toLocaleString()}`;
+    document.getElementById('total').textContent = `Rs ${total.toLocaleString()}`;
+
+   
+}
+
+
+        function scrollToCheckout() {
+            const checkoutSection = document.getElementById('checkoutSection');
+            checkoutSection.style.display = 'block';
+            checkoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function selectPayment(method) {
+            selectedPayment = method;
+            document.querySelectorAll('.payment-method').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const cardDetails = document.getElementById('cardDetails');
+            if (method === 'card') {
+                cardDetails.style.display = 'block';
+                document.getElementById('cardNumber').required = true;
+                document.getElementById('expiry').required = true;
+                document.getElementById('cvv').required = true;
+            } else {
+                cardDetails.style.display = 'none';
+                document.getElementById('cardNumber').required = false;
+                document.getElementById('expiry').required = false;
+                document.getElementById('cvv').required = false;
+            }
+        }
+
+        function handleCheckout(event) {
+            event.preventDefault();
+            let isValid = true;
+
+            const fields = ['firstName', 'lastName', 'email', 'phone', 'address', 'city', 'state', 'zipCode', 'country'];
+            
+            fields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const error = document.getElementById(fieldId + 'Error');
+                
+                if (field.value.trim() === '') {
+                    field.classList.add('is-invalid');
+                    error.classList.add('show');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                    field.classList.add('is-valid');
+                    error.classList.remove('show');
+                }
+            });
+
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                email.classList.add('is-invalid');
+                emailError.classList.add('show');
+                isValid = false;
+            }
+
+            const phone = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            if (phone.value.length < 10) {
+                phone.classList.add('is-invalid');
+                phoneError.classList.add('show');
+                isValid = false;
+            }
+
+            if (selectedPayment === 'card') {
+                const cardNumber = document.getElementById('cardNumber');
+                const cardNumberError = document.getElementById('cardNumberError');
+                if (cardNumber.value.replace(/\s/g, '').length < 13) {
+                    cardNumber.classList.add('is-invalid');
+                    cardNumberError.classList.add('show');
+                    isValid = false;
+                } else {
+                    cardNumber.classList.remove('is-invalid');
+                    cardNumber.classList.add('is-valid');
+                    cardNumberError.classList.remove('show');
+                }
+
+                const expiry = document.getElementById('expiry');
+                const expiryError = document.getElementById('expiryError');
+                const expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+                if (!expiryRegex.test(expiry.value)) {
+                    expiry.classList.add('is-invalid');
+                    expiryError.classList.add('show');
+                    isValid = false;
+                } else {
+                    expiry.classList.remove('is-invalid');
+                    expiry.classList.add('is-valid');
+                    expiryError.classList.remove('show');
+                }
+
+                const cvv = document.getElementById('cvv');
+                const cvvError = document.getElementById('cvvError');
+                if (cvv.value.length !== 3) {
+                    cvv.classList.add('is-invalid');
+                    cvvError.classList.add('show');
+                    isValid = false;
+                } else {
+                    cvv.classList.remove('is-invalid');
+                    cvv.classList.add('is-valid');
+                    cvvError.classList.remove('show');
+                }
+            }
+
+            if (isValid) {
+                showToast('Order placed successfully! Thank you for shopping with us.', 'success');
+                setTimeout(() => {
+                    cart = [];
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+
+            return false;
+        }
+
+        // Auto-format inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const cardNumber = document.getElementById('cardNumber');
+            if (cardNumber) {
+                cardNumber.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\s/g, '');
+                    let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+                    e.target.value = formattedValue;
+                });
+            }
+
+            const expiry = document.getElementById('expiry');
+            if (expiry) {
+                expiry.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length >= 2) {
+                        value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                    }
+                    e.target.value = value;
+                });
+            }
+
+            const cvv = document.getElementById('cvv');
+            if (cvv) {
+                cvv.addEventListener('input', function(e) {
+                    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
+                });
+            }
+        });
+
+
+        function showToast(message, type = 'success') {
+            const bgColor = type === 'success' ? '#10b981' : '#dc2626';
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.style.background = bgColor;
+            toast.innerHTML = `<i class="fas fa-check-circle me-2"></i>${message}`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team - Tasha Cookwares</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alkalami&family=Lora:ital@1&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Alkalami&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      background: #fcf3e3;
+      min-height: 100vh;
+    }
+
+    /* ========== NAVBAR ========== */
+    .navbar-custom {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #06392F;
+      z-index: 9999;
+    }
+
+    .navbar-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 60px;
+    }
+
+    .logo-wrapper {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      text-decoration: none;
+      margin-right: 10px;
+      margin-left: 1px;
+    }
+
+    .logo-Tasha {
+      font-family: 'Alkalami', serif;
+      font-size: 28px;
+      color: #fff7e6;
+    }
+
+    .logo-Cookwares {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #fff7e6;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .nav-center a {
+      color: #fff7e6;
+      text-decoration: none;
+      font-size: 17px;
+      position: relative;
+    }
+
+    .nav-center a:hover {
+      color: #fff7e6;
+    }
+
+    .nav-center a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: beige;
+      transition: 0.3s;
+    }
+
+    .nav-center a:hover::after {
+      width: 100%;
+    }
+
+    .dropdown-menu {
+      background: #fff7e6;
+      border-radius: 15px;
+      padding: 10px 0;
+      border: none;
+    }
+
+    .dropdown-menu a {
+      color: black;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 6px 20px;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #e5d4af;
+    }
+
+    .nav-icons {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-icons i {
+      color: #fff7e6;
+      font-size: 20px;
+      margin-left: 25px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .nav-icons a {
+      color: #fff7e6;
+    }
+
+    .cart-badge,
+    .wishlist-badge {
+      position: absolute;
+      top: -6px;
+      right: -10px;
+      background: #dc2626;
+      color: white;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      padding: 10px;
+    }
+
+    .hamburger span {
+      width: 28px;
+      height: 3px;
+      background: #fff7e6;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9998;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 120px 20px 80px;
+      background: linear-gradient(135deg, #5b6a50 0%, #919d85 100%);
+    }
+
+    .hero-title {
+      text-align: center;
+      color: #fcf3e3;
+      margin-bottom: 100px;
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .hero-title h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease;
+      color: #fcf3e3;
+    }
+
+    .hero-title h2 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      animation: fadeInUp 1s ease;
+      color: #fcf3e3;
+    }
+
+    /* ========== POLAROID CARDS (CENTERED & SCATTERED) ========== */
+    .polaroid-container {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      min-height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .polaroid-card {
+      position: absolute;
+      background:#fff7e6;
+      padding: 15px;
+      padding-bottom: 60px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: scale(0.5) rotate(0deg);
+      animation: popIn 0.6s ease forwards;
+      width: 240px;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+      z-index: 100;
+    }
+
+    .polaroid-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-info {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .polaroid-info h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1e1e1e;
+      margin-bottom: 5px;
+    }
+
+    .polaroid-info p {
+      font-size: 0.9rem;
+      color: #5b6a50;
+    }
+
+    /* Centered scattered positioning */
+    .polaroid-card:nth-child(1) {
+      top: 0;
+      left: 10%;
+      transform: rotate(-8deg);
+      animation-delay: 0.1s;
+    }
+
+    .polaroid-card:nth-child(2) {
+      top: 20px;
+      right: 10%;
+      transform: rotate(6deg);
+      animation-delay: 0.3s;
+    }
+
+    .polaroid-card:nth-child(3) {
+      bottom: 30px;
+      left: 5%;
+      transform: rotate(4deg);
+      animation-delay: 0.5s;
+    }
+
+    .polaroid-card:nth-child(4) {
+      bottom: 10px;
+      right: 8%;
+      transform: rotate(-5deg);
+      animation-delay: 0.7s;
+    }
+
+    /* ========== TEAM CARDS SECTION ========== */
+    .team-section {
+      background: #fcf3e3;
+      padding: 100px 0;
+      margin-top: 0;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(30, 30, 30, 0.15);
+      transition: all 0.3s ease;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(50px);
+      border: 2px solid #919d85;
+    }
+
+    .team-card.visible {
+      animation: slideUp 0.6s ease forwards;
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(30, 30, 30, 0.25);
+      border-color: #5b6a50;
+    }
+
+    .team-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .team-card-body {
+      padding: 25px;
+      text-align: center;
+      background: #fcf3e3;
+    }
+
+    .team-card-body h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1e1e1e;
+      margin-bottom: 8px;
+    }
+
+    .team-card-body p {
+      font-size: 1rem;
+      color: #5b6a50;
+      margin-bottom: 20px;
+    }
+
+    .btn-contributions {
+      background: linear-gradient( 135deg, #06392f 30%, #162c29 100%);
+      color: #fcf3e3;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+                                            
+    .btn-contributions:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(6, 57, 47, 0.4);
+      background: linear-gradient(135deg, #06392f 0%, #5b6a50 100%);
+      color: white;
+    }
+
+    /* ========== MODAL ========== */
+    .modal-content {
+      border-radius: 20px;
+      border: none;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, #06392f 0%, #5b6a50 100%);
+      color: #fcf3e3;
+      border: none;
+      padding: 25px;
+    }
+
+    .modal-header .btn-close {
+      filter: brightness(0) invert(1);
+    }
+
+    .modal-body {
+      padding: 30px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #1e1e1e;
+      background: #fcf3e3;
+    }
+
+    .modal.show {
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show .modal-dialog {
+      animation: slideDown 0.4s ease;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(var(--rotation));
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* ========== CURVED FOOTER ========== */
+    .custom-footer {
+      background-color: #06392F;
+      color: #9ca3af;
+      border-top-left-radius: 60px;
+      border-top-right-radius: 60px;
+      margin-top: 80px;
+      position: relative;
+    }
+
+    .custom-footer h5 {
+      color: #fcf3e3;
+    }
+
+    .custom-footer a {
+      color: #9ca3af;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .custom-footer a:hover {
+      color: #fcf3e3;
+    }
+
+    .custom-footer .border-top {
+      border-color: rgba(255,255,255,0.15) !important;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 992px) {
+      /* NAVBAR RESPONSIVE */
+      .nav-icons {
+        display: none;
+      }
+
+      .navbar-main {
+        padding: 15px 20px;
+      }
+
+      .logo-wrapper {
+        order: 1;
+      }
+
+      .logo-Tasha {
+        font-size: 24px;
+      }
+
+      .logo-Cookwares {
+        font-size: 18px;
+      }
+
+      .hamburger {
+        display: flex;
+        order: 2;
+        margin-left: auto;
+      }
+
+      .nav-center {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #06392F;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 90px 25px;
+        gap: 20px;
+        transition: left 0.4s ease;
+        overflow-y: auto;
+      }
+
+      .nav-center.active {
+        left: 0;
+      }
+
+      .nav-center a {
+        font-size: 18px;
+        color: #fff7e6;
+        width: 100%;
+      }
+
+      .dropdown-menu {
+        position: static !important;
+        background: #0b4a3d;
+        border-radius: 10px;
+        padding: 10px 0;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .dropdown-menu.show {
+        display: block;
+      }
+
+      .dropdown-menu a {
+        color: #f5e6c5;
+        font-size: 15px;
+      }
+
+      .dropdown-menu a:hover {
+        background: #145c4c;
+      }
+
+      /* HERO RESPONSIVE */
+      .hero-title h1 {
+        font-size: 2.8rem;
+        letter-spacing: 2px;
+      }
+
+      .hero-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .polaroid-container {
+        min-height: 500px;
+      }
+
+      .polaroid-card {
+        width: 200px !important;
+      }
+
+      .polaroid-card img {
+        height: 240px;
+      }
+
+      .polaroid-card:nth-child(1) {
+        left: 5%;
+        top: 10px;
+      }
+
+      .polaroid-card:nth-child(2) {
+        right: 5%;
+        top: 30px;
+      }
+
+      .polaroid-card:nth-child(3) {
+        left: 8%;
+        bottom: 40px;
+      }
+
+      .polaroid-card:nth-child(4) {
+        right: 8%;
+        bottom: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* NAVBAR */
+      .navbar-main {
+        padding: 12px 15px;
+      }
+
+      .logo-Tasha {
+        font-size: 22px;
+      }
+
+      .logo-Cookwares {
+        font-size: 16px;
+      }
+
+      .nav-center {
+        width: 260px;
+        padding: 80px 20px;
+      }
+
+      /* HERO */
+      .hero-section {
+        padding: 100px 15px 60px;
+        min-height: 85vh;
+      }
+
+      .hero-title {
+        margin-bottom: 70px;
+      }
+
+      .hero-title h1 {
+        font-size: 2rem;
+        letter-spacing: 1.5px;
+      }
+
+      .hero-title h2 {
+        font-size: 1.4rem;
+      }
+
+      .polaroid-container {
+        min-height: 450px;
+        max-width: 100%;
+      }
+
+      .polaroid-card {
+        width: 170px !important;
+        padding: 12px;
+        padding-bottom: 50px;
+      }
+
+      .polaroid-card img {
+        height: 200px;
+      }
+
+      .polaroid-info h3 {
+        font-size: 1rem;
+      }
+
+      .polaroid-info p {
+        font-size: 0.85rem;
+      }
+
+      .polaroid-card:nth-child(1) {
+        left: 3%;
+        top: 5px;
+      }
+
+      .polaroid-card:nth-child(2) {
+        right: 3%;
+        top: 25px;
+      }
+
+      .polaroid-card:nth-child(3) {
+        left: 5%;
+        bottom: 35px;
+      }
+
+      .polaroid-card:nth-child(4) {
+        right: 5%;
+        bottom: 15px;
+      }
+
+      /* TEAM SECTION */
+      .team-section {
+        padding: 60px 0;
+      }
+
+      .team-card {
+        margin-bottom: 25px;
+      }
+
+      .team-card img {
+        height: 300px;
+      }
+
+      .team-card-body {
+        padding: 20px;
+      }
+
+      .team-card-body h3 {
+        font-size: 1.3rem;
+      }
+
+      .team-card-body p {
+        font-size: 0.95rem;
+      }
+
+      .btn-contributions {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+      }
+
+      /* MODAL */
+      .modal-body {
+        padding: 20px;
+        font-size: 0.95rem;
+      }
+
+      /* FOOTER */
+      .custom-footer {
+        border-top-left-radius: 40px;
+        border-top-right-radius: 40px;
+        margin-top: 50px;
+      }
+
+      .custom-footer .container {
+        padding: 20px 15px !important;
+      }
+
+      .custom-footer h5 {
+        font-size: 1.1rem;
+      }
+
+      .custom-footer p,
+      .custom-footer li {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      /* NAVBAR */
+      .logo-Tasha {
+        font-size: 20px;
+      }
+
+      .logo-Cookwares {
+        font-size: 14px;
+      }
+
+      .nav-center {
+        width: 240px;
+      }
+
+      /* HERO */
+      .hero-section {
+        padding: 90px 10px 50px;
+      }
+
+      .hero-title {
+        margin-bottom: 50px;
+      }
+
+      .hero-title h1 {
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+        font-family: 'Merriweather',sans-serif;
+      }
+
+      .hero-title h2 {
+        font-size: 1.2rem;
+        font-family:'great vibes', cursive ;
+      }
+
+      .polaroid-container {
+        min-height: 400px;
+      }
+
+      .polaroid-card {
+        width: 145px !important;
+        padding: 10px;
+        padding-bottom: 45px;
+      }
+
+      .polaroid-card img {
+        height: 170px;
+      }
+
+      .polaroid-info h3 {
+        font-size: 0.9rem;
+      }
+
+      .polaroid-info p {
+        font-size: 0.75rem;
+      }
+
+      .polaroid-card:nth-child(1) {
+        left: 2%;
+        top: 0;
+      }
+
+      .polaroid-card:nth-child(2) {
+        right: 2%;
+        top: 20px;
+      }
+
+      .polaroid-card:nth-child(3) {
+        left: 3%;
+        bottom: 30px;
+      }
+
+      .polaroid-card:nth-child(4) {
+        right: 3%;
+        bottom: 10px;
+      }
+      
+
+      /* TEAM SECTION */
+      .team-card img {
+        height: 280px;
+      }
+
+      .team-card-body h3 {
+        font-size: 1.2rem;
+      }
+
+      .team-card-body p {
+        font-size: 0.9rem;
+      }
+
+      .btn-contributions {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+      }
+
+      /* FOOTER */
+      .custom-footer {
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+        margin-top: 40px;
+      }
+
+      .custom-footer .py-4 {
+        padding: 15px !important;
+      }
+
+      .custom-footer h5 {
+        font-size: 1rem;
+        margin-bottom: 15px !important;
+      }
+
+      .custom-footer p,
+      .custom-footer li {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar-custom">
+    <div class="navbar-main">
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <a href="index.html" class="logo-wrapper">
+        <span class="logo-Tasha">TASHA</span>
+        <span class="logo-Cookwares">Cookwares</span>
+      </a>
+
+      <div class="nav-center" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="about-page.html">About</a>
+
+        <div class="dropdown">
+          <div class="btn-group">
+            <a href="cookwares.html" class="nav-link">Cookwares</a>
+            <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+              data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+            </button>
+            <ul class="dropdown-menu">
+              <li><a href="cooking-pots.html" class="dropdown-item">Cooking Pots</a></li>
+              <li><a href="cooking-pans.html" class="dropdown-item">Cooking Pans</a></li>
+              <li><a href="cookware-sets.html" class="dropdown-item">Cookware Sets</a></li>
+              <li><a href="Sauce-pans.html" class="dropdown-item">Sauce Pans</a></li>
+              <li><a href="grill-pans.html" class="dropdown-item">Grill Pans</a></li>
+              <li><a href="tawas.html" class="dropdown-item">Tawas</a></li>
+              <li><a href="egg-poachers.html" class="dropdown-item">Egg Poachers</a></li>
+              <li><a href="steamers.html" class="dropdown-item">Steamers</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <div class="btn-group">
+            <a href="appliances.html" class="nav-link">Appliances</a>
+            <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+              data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+            </button>
+            <ul class="dropdown-menu">
+              <li><a href="blenders-page.html" class="dropdown-item">Blenders</a></li>
+              <li><a href="juicers-page.html" class="dropdown-item">Juicers</a></li>
+              <li><a href="choppers-page.html" class="dropdown-item">Choppers</a></li>
+              <li><a href="bread-makers-page.html" class="dropdown-item">Bread Makers</a></li>
+              <li><a href="coffee-makers-page.html" class="dropdown-item">Coffee Makers</a></li>
+              <li><a href="electric-kettles-page.html" class="dropdown-item">Electric Kettles</a></li>
+              <li><a href="toasters-page.html" class="dropdown-item">Toasters</a></li>
+              <li><a href="air-fryers-page.html" class="dropdown-item">Air Fryers</a></li>
+              <li><a href="ice-cream-makers-page.html" class="dropdown-item">Ice-cream Makers</a></li>
+              <li><a href="microwaves-page.html" class="dropdown-item">Microwaves</a></li>
+              <li><a href="ovens-page.html" class="dropdown-item">Ovens</a></li>
+              <li><a href="roti-makers-page.html" class="dropdown-item">Roti Makers</a></li>
+              <li><a href="sandwich-makers-page.html" class="dropdown-item">Sandwich Makers</a></li>
+              <li><a href="waffle-makers-page.html" class="dropdown-item">Waffle Makers</a></li>
+              <li><a href="electric-beaters-page.html" class="dropdown-item">Electric Beaters</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <div class="btn-group">
+            <a href="#" class="nav-link">Storage & Organization</a>
+            <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+              data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+            </button>
+            <ul class="dropdown-menu">
+              <li><a href="glass-containers-page.html" class="dropdown-item">Glass Containers</a></li>
+              <li><a href="stainless-steel-containers-page.html" class="dropdown-item">Stainless Steel Containers</a></li>
+              <li><a href="plastic-containers-page.html" class="dropdown-item">Plastic Containers</a></li>
+              <li><a href="spice-jars-page.html" class="dropdown-item">Spice Jars</a></li>
+              <li><a href="vacuum-bottles-page.html" class="dropdown-item">Vacuum Bottles</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <a href="contact-page.html">Contact Us</a>
+      </div>
+
+      <div class="nav-icons">
+        <a href="user-icon.html">
+          <i class="fas fa-user"></i>
+        </a>
+        <a href="cart-page.html">
+          <i class="fas fa-shopping-cart">
+            <span class="cart-badge" id="cart-count">0</span>
+          </i>
+        </a>
+        <a href="wishlist-page.html">
+          <i class="fa-solid fa-heart">
+            <span class="wishlist-badge" id="wishlist-count">0</span>
+          </i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Menu Overlay -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <!-- HERO SECTION WITH SCATTERED POLAROIDS -->
+  <section class="hero-section">
+    <div class="hero-title">
+      <h1>Meet Our</h1>
+      <h2>Ambitious Team</h2>
+    </div>
+
+  
+    <div class="polaroid-container">
+      <div class="polaroid-card" style="--rotation: -20deg;">
+        <img src="Mehak.png" alt="">
+        <div class="polaroid-info">
+          <h3>MEHAK</h3>
+          <p>Product Media Assistant</p>
+        </div>
+      </div>
+
+      <div class="polaroid-card" style="--rotation: 20deg;">
+        <img src="Anumta.png" alt="">
+        <div class="polaroid-info">
+          <h3>ANUMTA</h3>
+          <p>Visual Resource Support</p>
+        </div>
+      </div>
+
+      <div class="polaroid-card" style="--rotation: 5deg;">
+        <img src="Meerub.png" alt="">
+        <div class="polaroid-info">
+          <h3>MEERUB</h3>
+          <p>Developer Guide Author</p>
+        </div>
+      </div>
+-
+      <div class="polaroid-card" style="--rotation: -5deg;">
+        <img src="Hania.png" alt="">
+        <div class="polaroid-info">
+          <h3>HANIA</h3>
+          <p>User Guide Author</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="polaroid-card" style="--rotation: -15deg;">
+        <img src="Nabeera.png" alt="">
+        <div class="polaroid-info">
+          <h3>NABEERA</h3>
+          <p>Frontend Developer</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="polaroid-card" style="--rotation: 15deg;">
+        <img src="Bisma.png" alt="">
+        <div class="polaroid-info">
+          <h3>BISMA</h3>
+          <p>Product Interface Designer</p>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
+  <!-- TEAM CARDS SECTION (2 PER ROW) -->
+  <section class="team-section">
+    <div class="container">
+      <div class="row">
+        <!-- Team Card 1 -->
+        <div class="col-md-6">
+          <div class="team-card">
+          
+            <div class="team-card-body">
+              <h3>Nabeera Abbas</h3>
+              <p>Website Developer & Designer</p>
+              <button class="btn btn-contributions" onclick="openModal('Nabeera','Nabeera served as the primary developer of the website and played a central role in transforming the project concept into a fully functional digital platform. She was responsible for the complete development process, managing the project from the initial structure to the final implementation. All pages of the website were designed and developed by her, ensuring a consistent layout, refined aesthetics, and a seamless user experience throughout the platform. Using HTML, CSS, JavaScript, and Bootstrap, she implemented the core functionality and responsive design of the website. Her work also involved organizing the overall site structure, integrating product sections, and maintaining visual and functional consistency across multiple pages. Through her technical expertise, attention to detail, and dedication to quality, the website was successfully developed as a polished and well-structured e-project. ✨')">
+              Their Contributions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 2 -->
+        <div class="col-md-6">
+          <div class="team-card">
+           
+            <div class="team-card-body">
+              <h3>Meerub</h3>
+              <p>Developer Guide Author</p>
+              <button class="btn btn-contributions" onclick="openModal('Meerub','Meerub contributed to the project by preparing the Developer Guide, which provides a structured overview of the website’s development aspects. Her work focused on documenting the technical structure, coding approach, and key components used in building the platform. The guide outlines the technologies utilized, including HTML, CSS, JavaScript, and Bootstrap, while also explaining the organization of files and core functionalities. Through this documentation, future developers can easily understand the system architecture and maintain or extend the website efficiently.')">
+                Their Contributions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 3 -->
+        <div class="col-md-6">
+          <div class="team-card">
+          
+            <div class="team-card-body">
+              <h3>Hania </h3>
+              <p>User Guide Author</p>
+              <button class="btn btn-contributions" onclick="openModal('Hania', 'Hania was responsible for creating the User Guide for the website. Her documentation focuses on helping users understand how to navigate and interact with the platform effectively. The guide explains the key features of the website, including browsing products, viewing details, and using essential functionalities. By presenting the information in a clear and organized manner, her work ensures that users can easily access and utilize the website without confusion, enhancing the overall user experience.')">
+                Their Contributions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 4 -->
+        <div class="col-md-6">
+          <div class="team-card">
+          
+            <div class="team-card-body">
+              <h3>Bisma</h3>
+              <p>Product Interface Designer</p>
+              <button class="btn btn-contributions" onclick="openModal('Bisma','Bisma contributed to the project by designing and structuring the product cards used throughout the website. She focused on creating a consistent layout for displaying product information, ensuring that each card was visually appealing and functionally clear. Her work involved organizing the content within the cards, defining the placement of images, titles, prices, and interactive elements. By developing these key UI components, Bisma helped enhance the overall user experience and presentation of products on the platform, playing a vital role in the website’s visual and functional design.')">
+                Their Contributions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 5 -->
+        <div class="col-md-6">
+          <div class="team-card">
+           
+            <div class="team-card-body">
+              <h3>Mehak.P</h3>
+              <p>Product Media Assistant</p>
+              <button class="btn btn-contributions" onclick="openModal('Mehak','Mehak contributed to the project by assisting in the collection and organization of product-related content used within the website. She helped gather product images that were incorporated into different sections of the platform to support the visual presentation of product listings. Her contribution played a role in providing the visual resources required during the development process. By supporting the content side of the project, she helped enrich the overall appearance and product representation within the website, contributing to the completion of the e-project.')">
+                Their Contributions
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team Card 6 -->
+        <div class="col-md-6">
+          <div class="team-card">
+            <div class="team-card-body">
+              <h3>Anumta.Z</h3>
+              <p>Technology Director</p>
+              <button class="btn btn-contributions" onclick="openModal('Anumta','Anumta supported the project by contributing product-related resources that were utilized during the website development process. She assisted in providing visual materials, particularly product images, which were used in the product display sections of the platform. Her involvement helped ensure that the website included appropriate visual content for showcasing products. Through this support, she contributed to strengthening the visual elements of the website and played a supportive role in the overall completion of the group e-project. ✨')">
+                Their Contributions
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="contributionsModal" tabindex="-1" aria-labelledby="contributionsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="contributionsModalLabel">Contributions</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="modalBody">
+          <!-- Content will be inserted here by JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="custom-footer py-3">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <h5 class="fw-bold mb-3">Tasha Cookwares</h5>
+          <p>Your one-stop destination for premium kitchen essentials and cookware.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="fab fa-facebook" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-twitter" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-instagram" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="about-page.html">About Us</a></li>
+            <li class="mb-2"><a href="contact-page.html">Contact Us</a></li>
+            <li class="mb-2"><a href="our-team.html">Our Team</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <h5 class="fw-bold mb-3">Categories</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="cookwares.html">Cookwares</a></li>
+            <li class="mb-2"><a href="appliances.html">Appliances</a></li>
+            <li class="mb-2"><a href="storage-and-organization.html">Storage & Organization</a></li>
+          </ul>
+        </div>
+        
+        <div class="col-md-3 col-sm-6">
+          <a href="contact-page.html"><h5 class="fw-bold mb-3">Contact Us</h5></a>
+          <ul class="list-unstyled">
+            <a href="mail.google.com"><li class="mb-2"><i class="fas fa-envelope me-2"></i>info@tashacookwares.com</li></a>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Main St, City, State</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top mt-5 pt-4 text-center">
+        <p class="mb-0">&copy; 2026 Tasha Cookwares. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script>
+    // Hamburger Menu Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    hamburger.addEventListener('click', function() {
+      navMenu.classList.toggle('active');
+      if (navMenu.classList.contains('active')) {
+        menuOverlay.style.display = 'block';
+      } else {
+        menuOverlay.style.display = 'none';
+      }
+    });
+
+    menuOverlay.addEventListener('click', function() {
+      navMenu.classList.remove('active');
+      menuOverlay.style.display = 'none';
+    });
+
+    // Open Modal Function
+    function openModal(name, contributions) {
+      document.getElementById('contributionsModalLabel').textContent = name + "'s Contributions";
+      document.getElementById('modalBody').textContent = contributions;
+      
+      const modal = new bootstrap.Modal(document.getElementById('contributionsModal'));
+      modal.show();
+    }
+
+    // Scroll Animation for Team Cards
+    function handleScrollAnimation() {
+      const cards = document.querySelectorAll('.team-card');
+      
+      cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        
+        if (cardTop < windowHeight - 100) {
+          card.classList.add('visible');
+        }
+      });
+    }
+
+    // Run on scroll
+    window.addEventListener('scroll', handleScrollAnimation);
+
+    // Run on page load
+    window.addEventListener('load', handleScrollAnimation);
+  </script>
+
+</body>
+</html>

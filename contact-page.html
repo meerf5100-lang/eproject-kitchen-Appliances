@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Merriweather:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Alkalami&display=swap" rel="stylesheet">
+  
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+
+
+<style>
+body{
+    background:  #1e2927;
+    color:#fff;
+    font-family: 'Merriweather', sans-serif;
+}
+
+
+
+/* ========== NAVBAR ========== */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #06392F;
+  z-index: 9999;
+}
+
+.navbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-left: 1px;
+}
+
+.logo-Tasha {
+  font-family: 'Alkalami', serif;
+  font-size: 28px;
+  color: #fff7e6;
+}
+
+.logo-Cookwares {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #fff7e6;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.nav-center a {
+  color: #fff7e6;
+  text-decoration: none;
+  font-size: 17px;
+  position: relative;
+ 
+}
+
+.nav-center a:hover {
+  color: #fff7e6;
+}
+
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: beige;
+  transition: 0.3s;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  background: #fff7e6;
+  border-radius: 15px;
+  padding: 10px 0;
+  border: none;
+}
+
+.dropdown-menu a {
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 20px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #e5d4af;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icons i {
+  color: #fff7e6;
+  font-size: 20px;
+  margin-left: 25px;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-icons a {
+  color: #fff7e6;
+}
+
+.cart-badge,
+.wishlist-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #dc2626;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  padding: 10px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #fff7e6;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+
+  /* Hide Icons */
+  .nav-icons {
+    display: none;
+  }
+
+  /* Layout Fix */
+  .navbar-main {
+    padding: 15px 20px;
+  }
+
+  .logo-wrapper {
+    order: 1;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* Side Menu */
+  .nav-center {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #06392F;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 90px 25px;
+    gap: 20px;
+    transition: left 0.4s ease;
+    overflow-y: auto;
+  }
+
+  .nav-center.active {
+    left: 0;
+  }
+
+  /* Main Nav Links */
+  .nav-center a {
+    font-size: 18px;
+    color: #fff7e6;
+    width: 100%;
+  }
+
+  /* Dropdown menu inside mobile */
+  .dropdown-menu {
+    position: static !important;
+    background: #0b4a3d;
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-top: 5px;
+    display: none;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+  }
+
+  /* Dropdown items color different */
+  .dropdown-menu a {
+    color: #f5e6c5;
+    font-size: 15px;
+  }
+
+  .dropdown-menu a:hover {
+    background: #145c4c;
+  }
+
+  .menu-overlay.active {
+    display: block;
+  }
+}
+
+
+/* HERO */
+.hero{
+    position: relative;
+    height: 75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.hero-img{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:1;
+}
+
+.hero h1{
+    position:relative;
+    z-index:2;
+    font-size:65px;
+    font-family: 'merriweather', sans-serif;
+    letter-spacing:3px;
+    font-weight:700;
+}
+
+.hero h1 span{
+  font-family: 'great vibes', cursive;
+  font-size:60px;
+  color:#d4b26a;
+  margin-left: 10px;
+}
+
+/* CONTACT LEFT */
+.left small{
+    color:#d4b26a;
+    font-family: 'merriweather', sans-serif;
+    letter-spacing:2px;
+}
+
+.left h2{
+    font-size:40px;
+    font-family: 'merriweather', sans-serif;
+    margin:15px 0 20px;
+}
+
+.left p{
+    color:#bbb;
+    font-family: 'merriweather', sans-serif;
+    line-height:1.7;
+}
+
+.contact-info{
+    margin-top:20px;
+}
+
+.info-item{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.info-item i{
+    font-size:18px;
+    color:#d4b26a;
+    margin-top:5px;
+}
+
+.info-item h4{
+    margin:0;
+    font-size:16px;
+    font-family: 'merriweather', sans-serif;
+    font-weight:600;
+    color:#fff;
+}
+
+.info-item p{
+    margin:5px 0 0;
+    color:#bbb;
+    font-family: 'merriweather', sans-serif;
+    font-size:14px;
+}
+
+.follow-section{
+    margin-top:30px;
+}
+
+.follow-section h4{
+    margin-bottom:15px;
+    font-family: 'merriweather', sans-serif;
+    color:#fff;
+}
+
+.social-icons a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    border:1px solid #d4b26a;
+    border-radius:50%;
+    margin-right:10px;
+    color:#c8a165;
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.social-icons a:hover{
+    background:#d4b26a;
+    color:#000;
+}
+
+/* CONTACT FORM */
+.right h3{
+    font-size:32px;
+    font-family: 'merriweather', sans-serif;
+    margin-bottom:10px;
+}
+
+.right p{
+    color:#d4b26a;
+    font-family: 'merriweather', sans-serif;
+    margin-bottom:30px;
+}
+
+/* Floating Form */
+.form-group{
+    position:relative;
+    font-family: 'merriweather', sans-serif;
+    margin-bottom:25px;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    background:#1a1a1a;
+    border:#d4b26a;
+    border-radius: 10px;
+    outline:none;
+    color:#fff;
+    font-family: 'merriweather', sans-serif;
+    font-size:14px;
+}
+
+.form-group label{
+    position:absolute;
+    left:15px;
+    top:14px;
+    color:#888;
+    font-family: 'merriweather', sans-serif;
+    font-size:14px;
+    pointer-events:none;
+    transition:0.3s;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label,
+.form-group textarea:focus + label,
+.form-group textarea:not(:placeholder-shown) + label{
+    top:-10px;
+    left:10px;
+    font-family: 'merriweather', sans-serif;
+    font-size:12px;
+    color:#d4b26a;
+   
+    padding:0 5px;
+}
+
+textarea{
+    resize:none;
+    height:120px;
+}
+
+button{
+    background:#d4b26a;
+    color:#000;
+    padding:12px 30px;
+    border:none;
+    border-radius: 40px;
+    cursor:pointer;
+    letter-spacing:1px;
+    font-family: 'merriweather', sans-serif;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#84572a;
+}
+
+/* MAP */
+.map{
+    width:100%;
+    height:400px;
+    margin-top:60px;
+}
+
+.map iframe{
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:50px 20px;
+    background:#090402;
+}
+
+
+
+
+    /* ========== CURVED FOOTER ========== */
+.custom-footer {
+  background-color: #06392F;
+  color: #9ca3af;
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  margin-top: 80px;
+  position: relative;
+}
+
+.custom-footer h5 {
+  color: #ffffff;
+}
+
+.custom-footer a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-footer a:hover {
+  color: #ffffff;
+}
+
+.custom-footer .border-top {
+  border-color: rgba(255,255,255,0.15) !important;
+}
+   
+</style>
+</head>
+<body>
+
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+  <div class="navbar-main">
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <a href="index.html" class="logo-wrapper">
+      <span class="logo-Tasha">TASHA</span>
+      <span class="logo-Cookwares">Cookwares</span>
+    </a>
+
+    <div class="nav-center" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about-page.html">About</a>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="cookwares.html" class="nav-link">Cookwares</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="cooking-pots.html" class="dropdown-item">Cooking Pots</a></li>
+            <li><a href="cooking-pans.html" class="dropdown-item">Cooking Pans</a></li>
+            <li><a href="frying-pans.html" class="dropdown-item">Frying Pans</a></li>
+            <li><a href="cookware-sets.html" class="dropdown-item">Cookware Sets</a></li>
+            <li><a href="handis.html" class="dropdown-item">Handis</a></li>
+            <li><a href="karahis.html" class="dropdown-item">Karahis</a></li>
+            <li><a href="grill-pans.html" class="dropdown-item">Grill Pans</a></li>
+            <li><a href="tawas.html" class="dropdown-item">Tawas</a></li>
+            <li><a href="egg-poachers.html" class="dropdown-item">Egg Poachers</a></li>
+            <li><a href="steamers.html" class="dropdown-item">Steamers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="appliances.html" class="nav-link">Appliances</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="blenders-page.html" class="dropdown-item">Blenders</a></li>
+            <li><a href="juicers-page.html" class="dropdown-item">Juicers</a></li>
+            <li><a href="choppers-page.html" class="dropdown-item">Choppers</a></li>
+            <li><a href="bread-makers-page.html" class="dropdown-item">Bread Makers</a></li>
+            <li><a href="coffee-makers-page.html" class="dropdown-item">Coffee Makers</a></li>
+            <li><a href="electric-kettles-page.html" class="dropdown-item">Electric Kettles</a></li>
+            <li><a href="toasters-page.html" class="dropdown-item">Toasters</a></li>
+            <li><a href="air-fryers-page.html" class="dropdown-item">Air Fryers</a></li>
+            <li><a href="ice-cream-makers-page.html" class="dropdown-item">Ice-cream Makers</a></li>
+            <li><a href="microwaves-page.html" class="dropdown-item">Microwaves</a></li>
+            <li><a href="ovens-page.html" class="dropdown-item">Ovens</a></li>
+            <li><a href="roti-makers-page.html" class="dropdown-item">Roti Makers</a></li>
+            <li><a href="sandwich-makers-page.html" class="dropdown-item">Sandwich Makers</a></li>
+            <li><a href="waffle-makers-page.html" class="dropdown-item">Waffle Makers</a></li>
+            <li><a href="electric-beaters-page.html" class="dropdown-item">Electric Beaters</a></li>
+           </ul>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="storage-and-organization.html" class="nav-link">Storage & Organization</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="glass-containers-page.html" class="dropdown-item">Glass Containers</a></li>
+            <li><a href="stainless-steel-containers-page.html" class="dropdown-item">Stainless Steel Containers</a></li>
+            <li><a href="plastic-containers-page.html" class="dropdown-item">Plastic Containers</a></li>
+            <li><a href="spice-jars-page.html" class="dropdown-item">Spice Jars</a></li>
+            <li><a href="vacuum-bottles-page.html" class="dropdown-item">Vacuum Bottles</a></li>
+          </ul>
+        </div>
+      </div>
+
+     
+
+      
+      
+
+
+
+      <a href="contact-page.html">Contact Us</a>
+    </div>
+
+    <div class="nav-icons">
+      <a href="user-icon.html">
+        <i class="fas fa-user"></i>
+      </a>
+      <a href="cart-page.html">
+        <i class="fas fa-shopping-cart">
+          <span class="cart-badge" id="cart-count">0</span>
+        </i>
+      </a>
+      <a href="wishlist-page.html">
+        <i class="fa-solid fa-heart">
+          <span class="wishlist-badge" id="wishlist-count">0</span>
+        </i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Menu Overlay for Mobile -->
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+
+
+<!-- HERO -->
+<section class="hero">
+    <img src="contact-page-hero.png" alt="Kitchen Supplies" class="hero-img">
+    <div class="overlay"></div>
+    <h1>
+        CONTACT US <span>to elevate your kitchen</span>
+    </h1>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section container py-5">
+    <div class="row g-4">
+        <!-- LEFT COLUMN -->
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 left">
+            <small>LET'S CONNECT</small>
+            <h2>Get In Touch</h2>
+            <p>We’d love to hear from you. Reach out for any queries or support.</p>
+
+            <div class="contact-info">
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Address</h4>
+                        <p>123 Kitchen Street, Karachi, Pakistan</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+92 300 1234567</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@yourstore.com</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Mon - Sat: 9:00 AM - 10:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="follow-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 right">
+            <h3>Your Details</h3>
+            <p>Let us know how to get back to you.</p>
+
+            <form>
+                <div class="form-group">
+                    <input type="text" required placeholder=" ">
+                    <label>Name</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" required placeholder=" ">
+                    <label>Email Address</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" required placeholder=" ">
+                    <label>Subject</label>
+                </div>
+
+                <div class="form-group">
+                    <textarea required placeholder=" "></textarea>
+                    <label>Message</label>
+                </div>
+
+                <button>CONTACT US</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- MAP -->
+<section class="map container">
+    <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.086096497772!2d144.9556513153169!3d-37.81732797975152!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d43f1f1f1f1%3A0x1234567890!2sRestaurant!5e0!3m2!1sen!2s!4v1614036025636"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</section>
+
+
+
+
+
+
+   <!-- FOOTER -->
+  <footer class=" custom-footer py-3">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Tasha Cookwares</h5>
+          <p>Your one-stop destination for premium kitchen essentials and cookware.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="fab fa-facebook" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-twitter" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-instagram" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="about-page.html">About Us</a></li>
+            <li class="mb-2"><a href="contact-page.html">Contact Us</a></li>
+            <li class="mb-2"><a href="our-team.html">Our Team</a></li>
+           
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Categories</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="cookwares.html">Cookwares</a></li>
+            <li class="mb-2"><a href="appliances.html">Appliances</a></li>
+            <li class="mb-2"><a href="storage-and-organization.html">Storage & Organization</a></li>
+             </ul>
+        </div>
+        
+        <div class="col-md-3">
+          <a href="contact-page.html"><h5 class="fw-bold mb-3">Contact Us</h5></a>
+          <ul class="list-unstyled">
+           <a href="mail.google.com"><li class="mb-2"><i class="fas fa-envelope me-2"></i>info@tashacookwares.com</li></a>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Main St, City, State</li>
+            <li class="mb-2"><a href="#"></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top mt-5 pt-4 text-center">
+        <p class="mb-0">&copy; 2026 Tasha Cookwares. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+
+       // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const body = document.body;
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+            body.classList.toggle('menu-open');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking on a link (mobile)
+        const navLinks = document.querySelectorAll('.nav-center a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 992) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Close menu on window resize if open
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 992) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                menuOverlay.classList.remove('active');
+                body.classList.remove('menu-open');
+            }
+        });
+
+        // Update badge counts from localStorage (if available)
+        function updateBadges() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            const cartCount = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const wishlistCount = wishlist.length;
+
+            const cartBadge = document.getElementById('cart-count');
+            const wishlistBadge = document.getElementById('wishlist-count');
+
+            if (cartBadge) {
+                cartBadge.textContent = cartCount > 0 ? cartCount : '';
+                cartBadge.style.display = cartCount > 0 ? 'inline-block' : 'none';
+            }
+
+            if (wishlistBadge) {
+                wishlistBadge.textContent = wishlistCount > 0 ? wishlistCount : '';
+                wishlistBadge.style.display = wishlistCount > 0 ? 'inline-block' : 'none';
+            }
+        }
+
+        // Update badges on page load
+        document.addEventListener('DOMContentLoaded', updateBadges);
+    </script>
+</body>
+</html>

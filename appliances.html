@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookwares - Tasha</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Alkalami&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Merriweather', sans-serif;
+  background: #fff7e6;
+  padding-top: 30px;
+}
+
+/* ========== NAVBAR ========== */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #06392F;
+  z-index: 9999;
+}
+
+.navbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-left: 1px;
+}
+
+.logo-Tasha {
+  font-family: 'Alkalami', serif;
+  font-size: 28px;
+  color: #fff7e6;
+}
+
+.logo-Cookwares {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #fff7e6;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.nav-center a {
+  color: #fff7e6;
+  text-decoration: none;
+  font-size: 17px;
+  position: relative;
+ 
+}
+
+.nav-center a:hover {
+  color: #fff7e6;
+}
+
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: beige;
+  transition: 0.3s;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  background: #fff7e6;
+  border-radius: 15px;
+  padding: 10px 0;
+  border: none;
+}
+
+.dropdown-menu a {
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 20px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #e5d4af;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icons i {
+  color: #fff7e6;
+  font-size: 20px;
+  margin-left: 25px;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-icons a {
+  color: #fff7e6;
+}
+
+.cart-badge,
+.wishlist-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #dc2626;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  padding: 10px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #fff7e6;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+
+  /* Hide Icons */
+  .nav-icons {
+    display: none;
+  }
+
+  /* Layout Fix */
+  .navbar-main {
+    padding: 15px 20px;
+  }
+
+  .logo-wrapper {
+    order: 1;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* Side Menu */
+  .nav-center {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #06392F;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 90px 25px;
+    gap: 20px;
+    transition: left 0.4s ease;
+    overflow-y: auto;
+  }
+
+  .nav-center.active {
+    left: 0;
+  }
+
+  /* Main Nav Links */
+  .nav-center a {
+    font-size: 18px;
+    color: #fff7e6;
+    width: 100%;
+  }
+
+  /* Dropdown menu inside mobile */
+  .dropdown-menu {
+    position: static !important;
+    background: #0b4a3d;
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-top: 5px;
+    display: none;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+  }
+
+  /* Dropdown items color different */
+  .dropdown-menu a {
+    color: #f5e6c5;
+    font-size: 15px;
+  }
+
+  .dropdown-menu a:hover {
+    background: #145c4c;
+  }
+
+  .menu-overlay.active {
+    display: block;
+  }
+}
+
+/* ========== HERO SECTION ========== */
+.hero-overlay {
+  position:relative;
+  width:100%;
+  height:55vh;   
+  overflow:hidden;
+  margin-top: 42px;
+}
+
+.hero-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+ 
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff7e6;
+  z-index: 10;
+  width: 90%;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content h1 span {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  font-family: 'great vibes',cursive;
+ 
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+/* ========== VERTICAL PRODUCT CARDS ========== */
+.products-section {
+  padding: 40px 0 80px;
+}
+
+.section-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e1e1e;
+  margin-bottom: 50px;
+}
+
+.product-card {
+  background: #ebe6dc;
+  border-radius: none;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  height:100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #06392F;
+  border: #1e1e1e;
+}
+
+.product-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-image-wrapper img {
+  transform: scale(1.1);
+}
+
+.product-icons {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-icons {
+  opacity: 1;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff7e6;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.icon-btn:hover {
+  background: #06392F;
+  color: white;
+  transform: scale(1.1);
+}
+
+.icon-btn.active {
+  background: #06392F;
+  color: #fff7e6;
+}
+
+.product-body {
+  padding: 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-stars {
+  margin-bottom: 10px;
+}
+
+.star {
+  color: #06392F;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star.active {
+  color: #06392F;
+}
+
+.product-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e1e1e;
+  margin-bottom: 12px;
+  min-height: 50px;
+}
+
+.product-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #06392F;
+  margin-bottom: 15px;
+}
+
+.btn-add-cart {
+  background: #06392F;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: auto;
+}
+
+.btn-add-cart:hover {
+  background: #1e2927;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(6, 57, 47, 0.3);
+}
+
+.btn-add-cart.added {
+  background: #1e1e1e;
+}
+
+/* Modal Styles */
+.modal-container{
+  background-color: #ebe6dc;
+}
+
+.modal-content{
+    border-radius: 15px;
+}
+
+.modal-img{
+    height: 300px;
+    object-fit: contain;
+}
+
+.modal-price{
+    font-size: 26px;
+    font-weight: bold;
+    color:#06392f;
+}
+
+/* ===== MODAL BUTTONS STYLE ===== */
+.btn-buy-now, .btn-add-cart-modal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  min-width: 140px;
+}
+
+/* Buy Now Button - Premium Dark Green */
+.btn-buy-now {
+  background: #06392F; /* dark green */
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(6, 57, 47, 0.3);
+}
+
+.btn-buy-now:hover {
+  background: #0A4B3B;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(6, 57, 47, 0.4);
+}
+
+/* Add To Cart Button - Subtle Beige */
+.btn-add-cart-modal {
+  background: #F5F0E6; /* soft beige */
+  color: #06392F; /* dark green text */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.btn-add-cart-modal:hover {
+  background: #E8E1D6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Icon spacing inside buttons */
+.btn-buy-now i, .btn-add-cart-modal i {
+  margin-right: 8px;
+  font-size: 1.1rem;
+}
+
+/* Disabled / Added state */
+.btn-add-cart-modal.added, .btn-buy-now.added {
+  background: #1e2927;
+  color: #fff;
+  cursor: default;
+  transform: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+  
+  .menu-overlay.active {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-main {
+    padding: 15px 20px;
+  }
+
+  .hero-overlay {
+    height: 250px;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .section-heading {
+    font-size: 2rem;
+  }
+
+  .product-image-wrapper {
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .product-image-wrapper {
+    height: 200px;
+  }
+
+  .product-title {
+    font-size: 1rem;
+    min-height: 45px;
+  }
+
+  .product-price {
+    font-size: 1.3rem;
+  }
+}
+
+
+    /* ========== CURVED FOOTER ========== */
+.custom-footer {
+  background-color: #06392F;
+  color: #9ca3af;
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  margin-top: 80px;
+  position: relative;
+}
+
+.custom-footer h5 {
+  color: #ffffff;
+}
+
+.custom-footer a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-footer a:hover {
+  color: #ffffff;
+}
+
+.custom-footer .border-top {
+  border-color: rgba(255,255,255,0.15) !important;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar-custom">
+  <div class="navbar-main">
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <a href="index.html" class="logo-wrapper">
+      <span class="logo-Tasha">TASHA</span>
+      <span class="logo-Cookwares">Cookwares</span>
+    </a>
+
+    <div class="nav-center" id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about-page.html">About</a>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="cookwares.html" class="nav-link">Cookwares</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="cooking-pots.html" class="dropdown-item">Cooking Pots</a></li>
+            <li><a href="cooking-pans.html" class="dropdown-item">Cooking Pans</a></li>
+             <li><a href="cookware-sets.html" class="dropdown-item">Cookware Sets</a></li>
+             <li><a href="Sauce-pans.html" class="dropdown-item">Sauce Pans</a></li>
+            <li><a href="grill-pans.html" class="dropdown-item">Grill Pans</a></li>
+            <li><a href="tawas.html" class="dropdown-item">Tawas</a></li>
+            <li><a href="egg-poachers.html" class="dropdown-item">Egg Poachers</a></li>
+            <li><a href="steamers.html" class="dropdown-item">Steamers</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="appliances.html" class="nav-link">Appliances</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="blenders-page.html" class="dropdown-item">Blenders</a></li>
+            <li><a href="juicers-page.html" class="dropdown-item">Juicers</a></li>
+            <li><a href="choppers-page.html" class="dropdown-item">Choppers</a></li>
+            <li><a href="bread-makers-page.html" class="dropdown-item">Bread Makers</a></li>
+            <li><a href="coffee-makers-page.html" class="dropdown-item">Coffee Makers</a></li>
+            <li><a href="electric-kettles-page.html" class="dropdown-item">Electric Kettles</a></li>
+            <li><a href="toasters-page.html" class="dropdown-item">Toasters</a></li>
+            <li><a href="air-fryers-page.html" class="dropdown-item">Air Fryers</a></li>
+            <li><a href="ice-cream-makers-page.html" class="dropdown-item">Ice-cream Makers</a></li>
+            <li><a href="microwaves-page.html" class="dropdown-item">Microwaves</a></li>
+            <li><a href="ovens-page.html" class="dropdown-item">Ovens</a></li>
+            <li><a href="roti-makers-page.html" class="dropdown-item">Roti Makers</a></li>
+            <li><a href="sandwich-makers-page.html" class="dropdown-item">Sandwich Makers</a></li>
+            <li><a href="waffle-makers-page.html" class="dropdown-item">Waffle Makers</a></li>
+            <li><a href="electric-beaters-page.html" class="dropdown-item">Electric Beaters</a></li>
+              </ul>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <div class="btn-group">
+          <a href="storage-and-organization.html" class="nav-link">Storage & Organization</a>
+          <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" 
+            data-bs-toggle="dropdown" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+          </button>
+          <ul class="dropdown-menu">
+            <li><a href="glass-containers-page.html" class="dropdown-item">Glass Containers</a></li>
+            <li><a href="stainless-steel-containers-page.html" class="dropdown-item">Stainless Steel Containers</a></li>
+            <li><a href="plastic-containers-page.html" class="dropdown-item">Plastic Containers</a></li>
+            <li><a href="spice-jars-page.html" class="dropdown-item">Spice Jars</a></li>
+            <li><a href="vacuum-bottles-page.html" class="dropdown-item">Vacuum Bottles</a></li>
+          </ul>
+        </div>
+      </div>
+
+     
+
+      
+      
+      
+
+
+
+      <a href="contact-page.html">Contact Us</a>
+    </div>
+
+    <div class="nav-icons">
+      <a href="user-icon.html">
+        <i class="fas fa-user"></i>
+      </a>
+      <a href="cart-page.html">
+        <i class="fas fa-shopping-cart">
+          <span class="cart-badge" id="cart-count">0</span>
+        </i>
+      </a>
+      <a href="wishlist-page.html">
+        <i class="fa-solid fa-heart">
+          <span class="wishlist-badge" id="wishlist-count">0</span>
+        </i>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+
+
+<!-- HERO SECTION -->
+<section class="hero-overlay">
+  <img src="hero.png" alt="Cookwares">
+  <div class="hero-content"></div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section">
+  <div class="container">
+    <div class="row g-4" id="productContainer"></div>
+  </div>
+</section>
+
+<!-- PRODUCT MODAL -->
+ <div class="modal-container">
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-4">
+      
+      <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      
+      <div class="row">
+        <div class="col-md-6 text-center">
+          <img id="modalImage" class="img-fluid modal-img" src="" alt="">
+        </div>
+        
+        <div class="col-md-6">
+          <h4 id="modalTitle" class="fw-bold text-black"></h4>
+          
+          <ul>
+            <li>Discover Tasha Appliances — premium solutions for every kitchen need.</li>
+<li>From ovens, juicers, choppers, and coffee makers to air fryers, kettles, microwaves, and sandwich makers, we have it all.</li>
+<li>High-quality, durable, and stylish designs ensure efficiency and elegance in your kitchen.</li>
+<li>Tasha Appliances bring convenience, performance, and a touch of luxury to your everyday cooking.</li>
+          </ul>
+          
+          <div class="modal-price mb-3" id="modalPrice"></div>
+          
+          <div class="d-flex align-items-center gap-2 mb-3">
+
+            <button class="btn btn-light" id="minus">-</button>
+
+            <span id="qty">1</span>
+            
+            <button class="btn btn-light" id="plus">+</button>
+          </div>
+          
+             <button class="btn-buy-now" onclick="addToCartFromModal()">Buy Now</button>
+          <button class="btn-add-cart-modal" onclick="addToCartFromModal()">Add To Cart</button>
+          
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+</div>
+
+ <!-- FOOTER -->
+  <footer class=" custom-footer py-3">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Tasha Cookwares</h5>
+          <p>Your one-stop destination for premium kitchen essentials and cookware.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="fab fa-facebook" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-twitter" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-instagram" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="about-page.html">About Us</a></li>
+            <li class="mb-2"><a href="contact-page.html">Contact Us</a></li>
+            <li class="mb-2"><a href="our-team.html">Our Team</a></li>
+           
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Categories</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="cookwares.html">Cookwares</a></li>
+            <li class="mb-2"><a href="appliances.html">Appliances</a></li>
+            <li class="mb-2"><a href="storage-and-organization.html">Storage & Organization</a></li>
+             </ul>
+        </div>
+        
+        <div class="col-md-3">
+          <a href="contact-page.html"><h5 class="fw-bold mb-3">Contact Us</h5></a>
+          <ul class="list-unstyled">
+           <a href="mail.google.com"><li class="mb-2"><i class="fas fa-envelope me-2"></i>info@tashacookwares.com</li></a>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Main St, City, State</li>
+            <li class="mb-2"><a href="#"></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top mt-5 pt-4 text-center">
+        <p class="mb-0">&copy; 2026 Tasha Cookwares. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+
+
+const products = [
+  {title:"Tasha Luxe Convection Oven", price:"Rs 39,999", img:"ovens-1.PNG"},
+  {title:"Tasha Elite Juice Extractor", price:"Rs 9,499", img:"electric-kettles-6.png"},
+  {title:"Tasha Compact Food Chopper", price:"Rs 6,999", img:"chopper-4.PNG"},
+  {title:"Tasha Premium Coffee Maker", price:"Rs 14,499", img:"coffee-maker-2.PNG"},
+  {title:"Tasha Everyday Air Fryer", price:"Rs 13,999", img:"air-fryer-4.PNG"},
+  {title:"Tasha Luxe Electric Kettle", price:"Rs 7,999", img:"electric-kettles-1.PNG"},
+  {title:"Tasha Sandwich Maker Deluxe", price:"Rs 6,999", img:"sandwich-maker-1.PNG"},
+  {title:"Tasha Compact Microwave Oven", price:"Rs 17,499", img:"microwave-1.PNG"},
+  {title:"Tasha Signature Gourmet Oven", price:"Rs 52,999", img:"ovens-5.PNG"},
+  {title:"Tasha PureJuice Juicer", price:"Rs 10,299", img:"juicer-3.PNG"},
+  {title:"Tasha Chef Series Chopper", price:"Rs 7,999", img:"chopper-3.PNG"},
+  {title:"Tasha Compact Coffee Brewer", price:"Rs 11,999", img:"coffee-maker-3.PNG"},
+  {title:"Tasha Premium Air Fryer", price:"Rs 15,999", img:"air-fryer-1.PNG"},
+  {title:"Tasha PowerBoil Electric Kettle", price:"Rs 12,999", img:"electric-kettles-7.PNG"},
+  {title:"Tasha Everyday Sandwich Maker", price:"Rs 5,999", img:"sandwich-maker-2.PNG"},
+  {title:"Tasha Compact Microwave", price:"Rs 16,999", img:"microwave-2.PNG"},
+  {title:"Tasha MaxBake Oven", price:"Rs 49,499", img:"ovens-11.PNG"},
+  {title:"Tasha Deluxe Juice Extractor", price:"Rs 11,299", img:"juicer-4.PNG"},
+  {title:"Tasha Multi Chopper Set", price:"Rs 7,299", img:"chopper-2.PNG"},
+  {title:"Tasha Luxe Coffee Maker", price:"Rs 12,999", img:"coffee-maker-1.PNG"},
+  {title:"Tasha Elite Air Fryer", price:"Rs 16,499", img:"air-fryer-2.PNG"},
+  {title:"Tasha Compact Electric Kettle", price:"Rs 6,999", img:"electric-kettles-4.PNG"},
+  {title:"Tasha QuickBake Oven", price:"Rs 42,999", img:"electric-kettles-8.png"},
+  {title:"Tasha FreshJuice Juicer", price:"Rs 9,999", img:"juicer-1.PNG"}
+
+   ];
+
+const container = document.getElementById('productContainer');
+products.forEach((product, index) => {
+  const card = `
+    <div class="col-lg-3 col-md-4 col-6">
+      <div class="product-card">
+        <div class="product-image-wrapper">
+          <img src="${product.img}" alt="${product.title}">
+          <div class="product-icons">
+            <button class="icon-btn view-btn" onclick="openModal(${index})">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+            <button class="icon-btn wish-btn" onclick="toggleWishlist(this, ${index})">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-stars">
+            ${[1,2,3,4,5].map(() => '<i class="fa-regular fa-star star"></i>').join('')}
+          </div>
+          <h6 class="product-title">${product.title}</h6>
+          <div class="product-price">${product.price}</div>
+          <button class="btn-add-cart" onclick="addToCart(this, ${index})">
+            <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+  container.innerHTML += card;
+});
+
+// Star Rating
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('star')) {
+    const stars = e.target.parentElement.querySelectorAll('.star');
+    const index = Array.from(stars).indexOf(e.target);
+    stars.forEach((star, i) => {
+      if (i <= index) {
+        star.classList.remove('fa-regular');
+        star.classList.add('fa-solid', 'active');
+      } else {
+        star.classList.remove('fa-solid', 'active');
+        star.classList.add('fa-regular');
+      }
+    });
+  }
+});
+
+// Add to Cart
+function addToCart(btn, index) {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const product = products[index];
+  
+  const existingItem = cart.find(item => item.title === product.title);
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({...product, quantity: 1});
+  }
+  
+  localStorage.setItem('cart', JSON.stringify(cart));
+  btn.innerHTML = '<i class="fas fa-check me-2"></i>Added';
+  btn.classList.add('added');
+  updateCartCount();
+  
+  setTimeout(() => {
+    btn.innerHTML = '<i class="fas fa-shopping-cart me-2"></i>Add to Cart';
+    btn.classList.remove('added');
+  }, 2000);
+}
+
+// Wishlist
+function toggleWishlist(btn, index) {
+  const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+  const product = products[index];
+  const existingIndex = wishlist.findIndex(item => item.title === product.title);
+  
+  if (existingIndex > -1) {
+    wishlist.splice(existingIndex, 1);
+    btn.classList.remove('active');
+    btn.querySelector('i').classList.remove('fa-solid');
+    btn.querySelector('i').classList.add('fa-regular');
+  } else {
+    wishlist.push(product);
+    btn.classList.add('active');
+    btn.querySelector('i').classList.remove('fa-regular');
+    btn.querySelector('i').classList.add('fa-solid');
+  }
+  
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+  updateWishlistCount();
+}
+
+// Modal
+let currentProduct = null;
+function openModal(index) {
+  currentProduct = products[index];
+  document.getElementById('modalImage').src = currentProduct.img;
+  document.getElementById('modalTitle').textContent = currentProduct.title;
+  document.getElementById('modalPrice').textContent = currentProduct.price;
+  document.getElementById('qty').textContent = '1';
+  new bootstrap.Modal(document.getElementById('productModal')).show();
+}
+
+let qty = 1;
+document.getElementById('plus').onclick = () => {
+  qty++;
+  document.getElementById('qty').textContent = qty;
+};
+document.getElementById('minus').onclick = () => {
+  if (qty > 1) {
+    qty--;
+    document.getElementById('qty').textContent = qty;
+  }
+};
+
+function addToCartFromModal() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const existingItem = cart.find(item => item.title === currentProduct.title);
+  
+  if (existingItem) {
+    existingItem.quantity += qty;
+  } else {
+    cart.push({...currentProduct, quantity: qty});
+  }
+  
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+  bootstrap.Modal.getInstance(document.getElementById('productModal')).hide();
+  qty = 1;
+}
+
+// Update Badges
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-count').style.display = count > 0 ? 'inline-block' : 'none';
+}
+
+function updateWishlistCount() {
+  const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+  document.getElementById('wishlist-count').textContent = wishlist.length;
+  document.getElementById('wishlist-count').style.display = wishlist.length > 0 ? 'inline-block' : 'none';
+}
+
+updateCartCount();
+updateWishlistCount();
+
+// ===== MOBILE SIDEBAR TOGGLE =====
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('navMenu');
+const menuOverlay = document.getElementById('menuOverlay');
+
+hamburger.addEventListener('click', () => {
+  navMenu.classList.toggle('active');
+  menuOverlay.classList.toggle('active');
+});
+
+menuOverlay.addEventListener('click', () => {
+  navMenu.classList.remove('active');
+  menuOverlay.classList.remove('active');
+});
+
+// ===== MOBILE DROPDOWN FIX =====
+document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+  toggle.addEventListener('click', function (e) {
+    if (window.innerWidth <= 992) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      const dropdown = this.closest('.dropdown');
+      const menu = dropdown.querySelector('.dropdown-menu');
+
+      // Close other open dropdowns
+      document.querySelectorAll('.dropdown-menu').forEach(item => {
+        if (item !== menu) item.classList.remove('show');
+      });
+
+      menu.classList.toggle('show');
+    }
+  });
+});
+</script>
+</body>
+</html>

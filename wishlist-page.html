@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist - Tasha Cookwares</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400&family=Alkalami&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Merriweather', sans-serif;
+      background: #1e1e1e;
+      padding-top: 140px;
+      min-height: 100vh;
+    }
+
+    
+    /* ========== NAVBAR ========== */
+.navbar-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #06392F;
+  z-index: 9999;
+}
+
+.navbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  text-decoration: none;
+  margin-right: 10px;
+  margin-left: 1px;
+}
+
+.logo-Tasha {
+  font-family: 'Alkalami', serif;
+  font-size: 28px;
+  color: #fff7e6;
+}
+
+.logo-Cookwares {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: #fff7e6;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.nav-center a {
+  color: #fff7e6;
+  text-decoration: none;
+  font-size: 17px;
+  position: relative;
+ 
+}
+
+.nav-center a:hover {
+  color: #fff7e6;
+}
+
+.nav-center a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: beige;
+  transition: 0.3s;
+}
+
+.nav-center a:hover::after {
+  width: 100%;
+}
+
+.dropdown-menu {
+  background: #fff7e6;
+  border-radius: 15px;
+  padding: 10px 0;
+  border: none;
+}
+
+.dropdown-menu a {
+  color: black;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 20px;
+}
+
+.dropdown-menu a:hover {
+  background-color: #e5d4af;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+}
+
+.nav-icons i {
+  color: #fff7e6;
+  font-size: 20px;
+  margin-left: 25px;
+  position: relative;
+  cursor: pointer;
+}
+
+.nav-icons a {
+  color: #fff7e6;
+}
+
+.cart-badge,
+.wishlist-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: #dc2626;
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  padding: 10px;
+}
+
+.hamburger span {
+  width: 28px;
+  height: 3px;
+  background: #fff7e6;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.menu-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9998;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+
+  /* Hide Icons */
+  .nav-icons {
+    display: none;
+  }
+
+  /* Layout Fix */
+  .navbar-main {
+    padding: 15px 20px;
+  }
+
+  .logo-wrapper {
+    order: 1;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 2;
+    margin-left: auto;
+  }
+
+  /* Side Menu */
+  .nav-center {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #06392F;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 90px 25px;
+    gap: 20px;
+    transition: left 0.4s ease;
+    overflow-y: auto;
+  }
+
+  .nav-center.active {
+    left: 0;
+  }
+
+  /* Main Nav Links */
+  .nav-center a {
+    font-size: 18px;
+    color: #fff7e6;
+    width: 100%;
+  }
+
+  /* Dropdown menu inside mobile */
+  .dropdown-menu {
+    position: static !important;
+    background: #0b4a3d;
+    border-radius: 10px;
+    padding: 10px 0;
+    margin-top: 5px;
+    display: none;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+  }
+
+  /* Dropdown items color different */
+  .dropdown-menu a {
+    color: #f5e6c5;
+    font-size: 15px;
+  }
+
+  .dropdown-menu a:hover {
+    background: #145c4c;
+  }
+
+  .menu-overlay.active {
+    display: block;
+  }
+}
+
+   
+    /* ========== PAGE HEADER ========== */
+    .page-header {
+      background: #1E2927;
+      padding: 30px 0;
+      margin-bottom: 40px;
+      border-radius: 0 0 30px 30px;
+    }
+
+    .page-header h1 {
+      color: #fff7e6;
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      margin: 0;
+    }
+
+    .page-header .subtitle {
+      color: #e5d4af;
+      font-size: 16px;
+    }
+
+    /* ========== WISHLIST CARDS ========== */
+    .wishlist-card {
+      background: #fff7e6;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .wishlist-card:hover {
+      border-color: #06392F;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .wishlist-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid #1e2927;
+    }
+
+    .product-name {
+      color: #1e2927;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 15px 0 10px 0;
+      min-height: 40px;
+    }
+
+    .product-price {
+      color: #06392F;
+      font-weight: bold;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .wishlist-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      background: #06392F;
+      color: #fff7e6;
+      border: none;
+      padding: 10px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-add-cart:hover {
+      background: #1e2927;
+      transform: translateY(-2px);
+    }
+
+    .btn-remove {
+      background: #dc2626;
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-remove:hover {
+      background: #991b1b;
+      transform: scale(1.1);
+    }
+
+    /* ========== EMPTY STATE ========== */
+    .empty-wishlist {
+      text-align: center;
+      padding: 80px 20px;
+      background: #fff7e6;
+      border-radius: 20px;
+      margin: 40px 0;
+    }
+
+    .empty-wishlist i {
+      font-size: 100px;
+      color: #d1d5db;
+      margin-bottom: 30px;
+    }
+
+    .empty-wishlist h2 {
+      color: #1e2927;
+      margin-bottom: 15px;
+    }
+
+    .empty-wishlist p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .btn-shop-now {
+      background: #06392F;
+      color: #fff7e6;
+      padding: 12px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .btn-shop-now:hover {
+      background: #1e2927;
+      color: #fff7e6;
+      transform: translateY(-2px);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media(max-width: 992px) {
+     
+
+      .page-header h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media(max-width: 768px) {
+      body {
+        padding-top: 120px;
+      }
+
+      .page-header {
+        padding: 20px 0;
+      }
+
+      .page-header h1 {
+        font-size: 32px;
+      }
+
+      .wishlist-card img {
+        height: 180px;
+      }
+    }
+
+    @media(max-width: 576px) {
+      .page-header h1 {
+        font-size: 28px;
+      }
+
+      .wishlist-card {
+        padding: 15px;
+      }
+
+      .wishlist-actions {
+        flex-direction: column;
+      }
+
+      .btn-remove {
+        width: 100%;
+        height: 40px;
+        border-radius: 25px;
+      }
+    }
+
+    
+    /* ========== CURVED FOOTER ========== */
+.custom-footer {
+  background-color: #06392F;
+  color: #9ca3af;
+  border-top-left-radius: 60px;
+  border-top-right-radius: 60px;
+  margin-top: 80px;
+  position: relative;
+}
+
+.custom-footer h5 {
+  color: #ffffff;
+}
+
+.custom-footer a {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.custom-footer a:hover {
+  color: #ffffff;
+}
+
+.custom-footer .border-top {
+  border-color: rgba(255,255,255,0.15) !important;
+}
+  </style>
+</head>
+
+<body>
+
+ 
+    <!-- NAVBAR -->
+    <nav class="navbar-custom">
+        <div class="navbar-main">
+            <!-- Hamburger Menu -->
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- logo -->
+            <a href="index.html" class="logo-wrapper">
+                <span class="logo-Tasha">TASHA</span>
+                <span class="logo-Cookwares">Cookwares</span>
+            </a>
+
+            <div class="nav-center" id="navMenu">
+                <a href="index.html" class="active-link">Home</a>
+                <a href="about-page.html">About</a>
+
+                <div class="dropdown">
+                    <div class="btn-group">
+                        <a href="cookwares.html" class="nav-link active-link" id="cookwaresLink">Cookwares</a>
+                        <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="cooking-pots.html" class="dropdown-item">Cooking Pots</a></li>
+                            <li><a href="cooking-pans.html" class="dropdown-item">Cooking Pans</a></li>
+                            <li><a href="cookware-sets.html" class="dropdown-item">Cookware Sets</a></li>
+                            <li><a href="karahis.html" class="dropdown-item">Karahis</a></li>
+                            <li><a href="grill-pans.html" class="dropdown-item">Grill Pans</a></li>
+                            <li><a href="tawas.html" class="dropdown-item">Tawas</a></li>
+                            <li><a href="egg-poachers.html" class="dropdown-item">Egg Poachers</a></li>
+                            <li><a href="steamers.html" class="dropdown-item">Steamers</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <div class="btn-group">
+                        <a href="appliances.html" class="nav-link active-link">Appliances</a>
+                        <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+                        </button>
+                        <ul class="dropdown-menu">
+            <li><a href="blenders-page.html" class="dropdown-item">Blenders</a></li>
+            <li><a href="juicers-page.html" class="dropdown-item">Juicers</a></li>
+            <li><a href="choppers-page.html" class="dropdown-item">Choppers</a></li>
+            <li><a href="bread-makers-page.html" class="dropdown-item">Bread Makers</a></li>
+            <li><a href="coffee-makers-page.html" class="dropdown-item">Coffee Makers</a></li>
+            <li><a href="electric-kettles-page.html" class="dropdown-item">Electric Kettles</a></li>
+            <li><a href="toasters-page.html" class="dropdown-item">Toasters</a></li>
+            <li><a href="air-fryers-page.html" class="dropdown-item">Air Fryers</a></li>
+            <li><a href="ice-cream-makers-page.html" class="dropdown-item">Ice-cream Makers</a></li>
+            <li><a href="microwaves-page.html" class="dropdown-item">Microwaves</a></li>
+            <li><a href="ovens-page.html" class="dropdown-item">Ovens</a></li>
+            <li><a href="roti-makers-page.html" class="dropdown-item">Roti Makers</a></li>
+            <li><a href="sandwich-makers-page.html" class="dropdown-item">Sandwich Makers</a></li>
+            <li><a href="waffle-makers-page.html" class="dropdown-item">Waffle Makers</a></li>
+            <li><a href="electric-beaters-page.html" class="dropdown-item">Electric Beaters</a></li>
+            </ul>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <div class="btn-group">
+                        <a href="storage-and-organization.html" class="nav-link active-link">Storage And Organization</a>
+                        <button type="button" class="btn btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown"
+                            aria-expanded="false" style="background:none;border:none;color:#fff7e6;padding:0 5px;">
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="glass-containers.html" class="dropdown-item">Glass Containers</a></li>
+                            <li><a href="stainless-steel-containers.html" class="dropdown-item">Stainless Steel Containers</a></li>                           
+                            <li><a href="spice-jars.html" class="dropdown-item">Spice Jars</a></li>
+                             <li><a href="plastic-containers-page.html" class="dropdown-item">Plastic Containers</a></li>
+        
+                            <li><a href="vaccum-bottles.html" class="dropdown-item">Vaccum Bottles</a></li>
+
+                        </ul>
+                    </div>
+                </div>
+
+                
+                <a href="contact-page.html">Contact Us</a>
+            </div>
+
+            <!-- icons -->
+            <div class="nav-icons">
+                <a href="user-icon.html">
+                    <i class="fas fa-user"></i>
+                </a>
+
+                <a href="cart-page.html">
+                    <i class="fas fa-shopping-cart">
+                        <span class="cart-badge" id="cart-count">3</span>
+                    </i>
+                </a>
+
+                <a href="wishlist-page.html">
+                    <i class="fa-solid fa-heart">
+                        <span class="wishlist-badge" id="wishlist-count">5</span>
+                    </i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="container text-center">
+      <h1><i class="fa-solid fa-heart me-3"></i>My Wishlist</h1>
+      <p class="subtitle">Your favorite products saved for later</p>
+    </div>
+  </div>
+
+  <!-- WISHLIST CONTENT -->
+  <div class="container pb-5">
+    <div class="row" id="wishlistContainer">
+      <!-- Wishlist items will be loaded here -->
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-wishlist" id="emptyState" style="display: none;">
+      <i class="fa-regular fa-heart"></i>
+      <h2>Your Wishlist is Empty</h2>
+      <p>Start adding products you love to your wishlist!</p>
+      <a href="cookwares.html" class="btn-shop-now">
+        <i class="fas fa-shopping-bag me-2"></i>Start Shopping
+      </a>
+    </div>
+  </div>
+
+
+   <!-- FOOTER -->
+  <footer class=" custom-footer py-3">
+    <div class="container py-4">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Tasha Cookwares</h5>
+          <p>Your one-stop destination for premium kitchen essentials and cookware.</p>
+          <div class="d-flex gap-3 mt-3">
+            <a href="#"><i class="fab fa-facebook" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-twitter" style="font-size: 1.5rem;"></i></a>
+            <a href="#"><i class="fab fa-instagram" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="index.html">Home</a></li>
+            <li class="mb-2"><a href="about-page.html">About Us</a></li>
+            <li class="mb-2"><a href="contact-page.html">Contact Us</a></li>
+            <li class="mb-2"><a href="our-team.html">Our Team</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h5 class="fw-bold mb-3">Categories</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="cookwares.html">Cookwares</a></li>
+            <li class="mb-2"><a href="appliances.html">Appliances</a></li>
+            <li class="mb-2"><a href="storage-and-organization.html">Storage & Organization</a></li>
+                 </ul>
+        </div>
+        <div class="col-md-3">
+          <a href="contact-page.html"><h5 class="fw-bold mb-3">Contact Us</h5></a>
+          <ul class="list-unstyled">
+           <a href="mail.google.com"><li class="mb-2"><i class="fas fa-envelope me-2"></i>info@tashacookwares.com</li></a>
+            <li class="mb-2"><i class="fas fa-phone me-2"></i>+1 (555) 123-4567</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>123 Main St, City, State</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top mt-5 pt-4 text-center">
+        <p class="mb-0">&copy; 2026 Tasha Cookwares. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Load Wishlist
+    function loadWishlist() {
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      const container = document.getElementById('wishlistContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      if (wishlist.length === 0) {
+        container.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      container.style.display = 'flex';
+      emptyState.style.display = 'none';
+      container.innerHTML = '';
+
+      wishlist.forEach((item, index) => {
+        container.innerHTML += `
+          <div class="col-lg-3 col-md-4 col-sm-6">
+            <div class="wishlist-card">
+              <img src="${item.img}" alt="${item.title}">
+              <div class="product-name">${item.title}</div>
+              <div class="product-price">${item.price}</div
+                <div class="wishlist-actions">
+                <button class="btn-add-cart" onclick="addToCart(${index})">
+                  <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </button>
+                <button class="btn-remove" onclick="removeFromWishlist(${index})">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      updateCounts();
+    }
+
+    // Add to Cart
+    function addToCart(index) {
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      const item = wishlist[index];
+      
+
+        cart.push({
+  title: item.title,
+  price: item.price,
+  img: item.img,
+  quantity: 1
+
+      });
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCounts();
+
+      // Show feedback
+      alert('Product added to cart!');
+    }
+
+    // Remove from Wishlist
+    function removeFromWishlist(index) {
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+      wishlist.splice(index, 1);
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      loadWishlist();
+    }
+
+    // Update Badge Counts
+    function updateCounts() {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+      document.getElementById('cart-count').textContent = cart.length;
+      document.getElementById('wishlist-count').textContent = wishlist.length;
+    }
+
+    // Load on page load
+    document.addEventListener('DOMContentLoaded', loadWishlist);
+  </script>
+
+</body>
+</html>
